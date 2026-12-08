@@ -25,10 +25,16 @@ class RadarTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             RADAR.trend_command("unknown")
 
+    def test_elysium_command_and_report_label(self):
+        self.assertIn("--chain elysium", RADAR.ELYSIUM_CMD)
+        self.assertEqual(RADAR.chain_title("elysium"), "ELYSIUM")
+
     def test_chain_selection_accepts_any_distinct_supported_subset(self):
         self.assertEqual(RADAR.parse_chains("arc,bsc"), ("arc", "bsc"))
         self.assertEqual(RADAR.parse_chains("base, arc"), ("base", "arc"))
         self.assertEqual(RADAR.parse_chains("sol"), ("sol",))
+        self.assertEqual(RADAR.parse_chains("elysium"), ("elysium",))
+        self.assertEqual(RADAR.parse_chains("bsc,elysium"), ("bsc", "elysium"))
         self.assertEqual(
             RADAR.parse_chains("sol,base,arbitrum"),
             ("sol", "base", "arbitrum"),

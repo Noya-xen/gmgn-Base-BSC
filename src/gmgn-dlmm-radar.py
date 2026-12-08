@@ -60,7 +60,7 @@ RADAR_LOCATION = os.environ.get("RADAR_LOCATION", RADAR_TIMEZONE)
 # RADAR_CHAINS / VOLUME_CHAINS without changing the screening flow.
 SUPPORTED_CHAINS = (
     "sol", "bsc", "base", "eth", "arbitrum", "hyperevm",
-    "robinhood", "arc", "stable",
+    "robinhood", "arc", "stable", "elysium",
 )
 DEFAULT_CHAINS = ("bsc", "base")
 LIMIT = 100
@@ -143,6 +143,7 @@ CHAIN_LABELS = {
     "robinhood": "ROBINHOOD",
     "arc": "ARC",
     "stable": "STABLE",
+    "elysium": "ELYSIUM",
 }
 
 
@@ -210,6 +211,7 @@ ARBITRUM_CMD = trend_command("arbitrum")
 HYPEREVM_CMD = trend_command("hyperevm")
 ROBINHOOD_CMD = trend_command("robinhood")
 STABLE_CMD = trend_command("stable")
+ELYSIUM_CMD = trend_command("elysium")
 
 
 def run(cmd):
@@ -622,6 +624,7 @@ def build_reports():
             "robinhood": "ROBINHOOD",
             "arc": "ARC",
             "stable": "STABLE",
+            "elysium": "ELYSIUM",
         }.get(chain, chain.upper())
 
     def signal_report():

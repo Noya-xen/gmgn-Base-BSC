@@ -16,11 +16,12 @@ Script ini hanya scanner. Tidak ada private key, signing, swap, atau eksekusi tr
 
 BSC, Base, Arc, dan chain GMGN lain memakai pola command market yang sama seperti board Robinhood pada project sumber. Semua chain bisa dipilih dari konfigurasi; default tetap dua chain untuk mengurangi pemakaian limit API:
 
-- pilihan chain: `sol`, `bsc`, `base`, `eth`, `arbitrum`, `hyperevm`, `robinhood`, `arc`, `stable`
+- pilihan chain: `sol`, `bsc`, `base`, `eth`, `arbitrum`, `hyperevm`, `robinhood`, `arc`, `stable`, `elysium`
 - default RADAR: `bsc,base`
 - default VOLUME: mengikuti `RADAR_CHAINS` jika `VOLUME_CHAINS` belum diisi
 - contoh alternatif: `arc,bsc`, `eth,arbitrum`, atau `sol,base,arc`
-- jumlah chain: bebas, minimal satu; semua sembilan chain dapat dipilih sekaligus jika limit API mencukupi
+- Elysium dapat dipilih terpisah untuk Signal/Watch (`RADAR_CHAINS=elysium`) dan Volume (`VOLUME_CHAINS=elysium`)
+- jumlah chain: bebas, minimal satu; semua sepuluh chain dapat dipilih sekaligus jika limit API mencukupi
 - interval: `1h`
 - minimum liquidity: `$2,500`
 - minimum holders: `200`
@@ -40,14 +41,14 @@ Perhitungan scoring dan format report Telegram tetap sama. Link chart otomatis m
 ## Requirements
 
 - Python 3.9+
-- [GMGN CLI](https://www.npmjs.com/package/gmgn-cli) yang sudah dikonfigurasi
+- [GMGN CLI](https://www.npmjs.com/package/gmgn-cli) versi terbaru yang sudah dikonfigurasi (Elysium memerlukan rilis CLI yang mendukung chain ini)
 - Telegram bot dan group ID tujuan
 - Hermes Agent atau scheduler lain bila ingin menjalankan tiap lima menit
 
 Konfigurasi GMGN CLI:
 
 ```bash
-npm install -g gmgn-cli
+npm install -g gmgn-cli@latest
 gmgn-cli config
 gmgn-cli config --apply YOUR_GMGN_API_KEY
 gmgn-cli config --check
@@ -60,6 +61,7 @@ gmgn-cli market trending --chain hyperevm --interval 1h --limit 5
 gmgn-cli market trending --chain robinhood --interval 1h --limit 5
 gmgn-cli market trending --chain arc --interval 1h --limit 5
 gmgn-cli market trending --chain stable --interval 1h --limit 5
+gmgn-cli market trending --chain elysium --interval 1h --limit 5
 ```
 
 ## Setup Telegram
@@ -125,6 +127,12 @@ Untuk memilih chain volume secara terpisah pada satu kali eksekusi:
 python3 src/gmgn-dlmm-radar.py --chains bsc,base --volume-chains arc,eth
 ```
 
+Contoh menjalankan Elysium untuk Signal/Watch dan Volume sekaligus:
+
+```bash
+python3 src/gmgn-dlmm-radar.py --chains elysium --volume-chains elysium
+```
+
 Jika `TG_RADAR_GROUP_CHAT_ID` kosong, report Signal dan volume dicetak ke terminal tanpa mengirim Telegram. Jika `TG_VOLUME_THREAD_ID` kosong, alert volume tidak dikirim ke topic general; alert hanya dicetak ke terminal.
 
 ## Install scheduler
@@ -153,6 +161,7 @@ config/arbitrum-filter-query.json
 config/hyperevm-filter-query.json
 config/robinhood-filter-query.json
 config/stable-filter-query.json
+config/elysium-filter-query.json
 config/cron.json           jadwal lima menit
 telegram.env.example       template environment
 install.sh                 installer lokal
